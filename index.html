@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MCA SYSTEM - OFFICIAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg: #000000; --primary: #8A2BE2; --sec: #ff0040; --gold: #ffd700; --cyan: #00e5ff; --text: #ffffff; }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background: var(--bg); color: var(--text); 
+            font-family: 'Rajdhani', sans-serif; overflow-x: hidden; padding-bottom: 120px;
+        }
+        
+        /* BACKGROUND TECH GRID */
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(138,43,226,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(138,43,226,0.05) 1px, transparent 1px);
+            background-size: 40px 40px; z-index: -5;
+        }
+        /* HEADER AREA */
+        .header-container {
+            position: relative; width: 100%; height: 450px; /* Sedikit lebih tinggi biar lega */
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; border-bottom: 4px solid var(--primary);
+            box-shadow: 0 10px 60px rgba(138,43,226,0.4); margin-bottom: 30px;
+        }
+
+        /* FOTO BACKGROUND */
+        .bg-crowd { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; }
+        .bg-crowd::after { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); }
+        .bg-crowd img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* FOTO BULET TENGAH */
+        .main-logo-circle {
+            position: relative; z-index: 10; width: 150px; height: 150px;
+            border-radius: 50%; padding: 5px;
+            background: linear-gradient(180deg, var(--cyan), var(--primary));
+            box-shadow: 0 0 60px var(--primary); margin-bottom: 25px;
+            animation: pulse 3s infinite;
+        }
+        .main-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #000; }
+        @keyframes pulse { 0%,100%{transform:scale(1);box-shadow:0 0 60px var(--primary);} 50%{transform:scale(1.05);box-shadow:0 0 80px var(--primary);} }
+        
+        /* === JUDUL NEON PERSIS REFERENSI === */
+        .mca-title-container { position: relative; z-index: 10; text-align: center; }
+        .mca-title-text {
+            font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900;
+            color: #fff; text-transform: uppercase; letter-spacing: 4px;
+            /* EFEK NEON BERTUMPUK BIAR NYALA BANGET */
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 80px var(--primary);
+            animation: flicker 5s infinite alternate;
+        }
+        .mca-subtitle {
+            font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; color: var(--cyan);
+            letter-spacing: 6px; text-transform: uppercase; font-weight: 700;
+            margin-top: 10px; text-shadow: 0 0 10px var(--cyan);
+        }
+        @keyframes flicker {
+            0%,100% { opacity: 1; text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 80px var(--primary); }
+            50% { opacity: 0.9; text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 40px var(--primary); }
+        }
+        .section-header { display: flex; align-items: center; padding: 0 20px; margin: 40px 0 15px 0; }
+        .neon-bar { width: 5px; height: 25px; background: var(--primary); margin-right: 12px; border-radius: 4px; box-shadow: 0 0 10px var(--primary); }
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+
+        .slider-wrapper { display: flex; overflow-x: auto; gap: 15px; padding: 10px 20px 30px 20px; scroll-snap-type: x mandatory; }
+        .card {
+            flex: 0 0 140px; scroll-snap-align: start; background: linear-gradient(180deg, #111, #050505);
+            border: 1px solid #333; border-radius: 15px; padding: 15px 5px;
+            text-align: center; display: flex; flex-direction: column; align-items: center;
+        }
+        .card-img { width: 75px; height: 75px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 2px solid #fff; }
+        .role-badge { font-size: 0.65rem; padding: 4px 10px; border-radius: 4px; font-weight: 800; color: #000; margin-bottom: 8px; text-transform: uppercase; }
+
+        .bg-sec { background: var(--sec); box-shadow: 0 0 10px var(--sec); color: #fff; }
+        .bg-own { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+        .bg-edit { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+        .bg-adm { background: #9d00ff; color: #fff; box-shadow: 0 0 10px #9d00ff; }
+        .join-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px; margin-top: 20px; }
+        .join-card {
+            background: linear-gradient(145deg, #151515, #0a0a0a); border: 1px solid #333; border-radius: 15px; padding: 10px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .join-img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid #444; }
+        .join-text { font-family: 'Orbitron'; font-size: 0.9rem; font-weight: bold; color: #fff; display: block; margin-bottom: 5px; }
+        .btn-join { padding: 8px; width: 100%; border-radius: 6px; font-weight: bold; text-decoration: none; display: block; font-size: 0.8rem; }
+        
+        .btn-closed { background: #330000; border: 1px solid #500; color: #700; cursor: not-allowed; pointer-events: none; }
+        .btn-gen2 { background: linear-gradient(90deg,#000,#0f9b0f); border: 1px solid #00ff00; color: #fff; box-shadow: 0 0 10px rgba(0,255,0,0.3); }
+
+        .stats-box { margin: 0 20px; padding: 25px; background: rgba(20,20,20,0.8); border-radius: 20px; border: 1px solid #333; }
+        .stat-row { margin-bottom: 15px; }
+        .stat-txt { display: flex; justify-content:space-between; color:#ccc; font-size:0.9rem; margin-bottom:8px; font-weight: 600; }
+        .bar-bg { width:100%; height:8px; background:#000; border-radius:10px; overflow: hidden; border: 1px solid #222; }
+        .bar-fill { height:100%; background: linear-gradient(90deg, var(--primary), var(--cyan)); width:0%; transition: width 1s; border-radius:10px; }
+        .rules-container { padding: 0 20px; display: grid; gap: 10px; }
+        .rule-card { background: #0f0f0f; padding: 12px 15px; border-radius: 8px; font-size: 0.85rem; display: flex; align-items: center; border-left: 4px solid #333; color: #ddd; }
+        
+        .bottom-nav {
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+            width: 95%; max-width: 450px; height: 75px; background: rgba(10, 10, 10, 0.95);
+            border: 2px solid var(--primary); border-radius: 40px;
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 999; backdrop-filter: blur(15px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .nav-btn { display: flex; flex-direction: column; align-items: center; color: #666; font-size: 0.7rem; cursor: pointer; }
+        .nav-btn i { font-size: 1.4rem; margin-bottom: 5px; color: #888; }
+        .nav-btn:active i { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+        
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center; padding: 25px; }
+        .modal-box { background: #111; border: 2px solid var(--primary); width: 100%; max-width: 400px; padding: 30px; border-radius: 20px; animation: pop 0.3s; }
+        @keyframes pop { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <div class="bg-crowd">
+            <img src="https://i.postimg.cc/dVcgbCDC/IMG-20260107-WA0210.jpg" alt="Background">
+        </div>
+
+        <div class="main-logo-circle">
+            <img src="https://i.postimg.cc/dVcgbCDC/IMG-20260107-WA0210.jpg" alt="MCA Logo Circle">
+        </div>
+        
+        <div class="mca-title-container">
+            <h1 class="mca-title-text">MCA SYSTEM</h1>
+            <p class="mca-subtitle">OFFICIAL MARGA DATABASE</p>
+        </div>
+    </div>
+
+    <div class="section-header"><div class="neon-bar"></div><h2 class="section-title">ALL STAFF MEMBER</h2></div>
+    <div class="slider-wrapper">
+        <div class="card" style="border-color:var(--gold)"><span class="role-badge bg-own">FOUNDER</span><img src="https://i.postimg.cc/rKPttSvs/IMG-20260107-WA0224.jpg" class="card-img"><h3>Nime</h3></div>
+        <div class="card" style="border-color:#9d00ff"><span class="role-badge bg-adm">BOT SYSTEM</span><img src="https://i.postimg.cc/ppTFT01R/a9bc0b41dc363056d4f69a8991d6c1c8.jpg" class="card-img"><h3>Dika</h3></div>
+        <div class="card" style="border-color:var(--sec)"><span class="role-badge bg-sec">SECURITY</span><img src="https://i.postimg.cc/LnbZZzrn/IMG-20260107-WA0376.jpg" class="card-img"><h3>Tia</h3></div>
+        <div class="card" style="border-color:var(--sec)"><span class="role-badge bg-sec">SECURITY</span><img src="https://i.postimg.cc/crHnHD58/IMG-20260107-WA0225.jpg" class="card-img"><h3>Dre-Kun</h3></div>
+        <div class="card" style="border-color:var(--sec)"><span class="role-badge bg-sec">SECURITY</span><img src="https://i.postimg.cc/zVcRRn93/IMG-20260107-WA0358.jpg" class="card-img"><h3>Bayz</h3></div>
+        <div class="card" style="border-color:var(--sec)"><span class="role-badge bg-sec">SECURITY</span><img src="https://i.postimg.cc/R60Y2vCB/IMG-20260205-WA0406.jpg" class="card-img"><h3>Maychika</h3></div>
+        <div class="card" style="border-color:var(--sec)"><span class="role-badge bg-sec">SECURITY</span><img src="https://i.postimg.cc/gnT66vfL/IMG-20260107-WA0670.jpg" class="card-img"><h3>Math</h3></div>
+        <div class="card" style="border-color:var(--sec)"><span class="role-badge bg-sec">SECURITY</span><img src="https://i.postimg.cc/bDv54qYY/IMG-20260205-WA0411.jpg" class="card-img"><h3>Pray</h3></div>
+        <div class="card" style="border-color:var(--cyan)"><span class="role-badge bg-edit">EDITOR JJ</span><img src="https://i.postimg.cc/DmtSv2L3/e1496580725acab65efa4277791d8290.jpg" class="card-img"><h3>Sanz</h3></div>
+        <div class="card" style="border-color:var(--cyan)"><span class="role-badge bg-edit">EDITOR JJ</span><img src="https://i.postimg.cc/xNbqv7rv/b23e486d83fb5372d17dd93bc38f09a2.jpg" class="card-img"><h3>Rulz</h3></div>
+        <div class="card" style="border-color:var(--cyan)"><span class="role-badge bg-edit">COLLAB</span><img src="https://i.postimg.cc/4md9d8Fd/IMG-20260107-WA0226.jpg" class="card-img"><h3>Aril</h3></div>
+        </div>
+    <div class="section-header"><div class="neon-bar"></div><h2 class="section-title">SUB UNIT MCA</h2></div>
+    <div class="join-wrapper">
+        <div class="join-card" style="border-color:#500; opacity:0.8;">
+            <img src="https://i.postimg.cc/PppqHZFm/IMG-20260107-WA0194.jpg" class="join-img" alt="Gen 1">
+            <span class="join-text" style="color:#aaa">GEN 1 (FULL)</span>
+            <button class="btn-join btn-closed" disabled>❌ CLOSED</button>
+        </div>
+
+        <div class="join-card" style="border-color:#00ff00">
+            <img src="https://i.postimg.cc/G88pRYS7/IMG-20260107-WA0197.jpg" class="join-img" alt="Gen 2">
+            <span class="join-text" style="color:#fff">GEN 2 (OPEN)</span>
+            <a href="https://chat.whatsapp.com/Ez5sspoka98EGIOvTtLpTb" class="btn-join btn-gen2">🚀 GABUNG</a>
+        </div>
+    </div>
+
+    <div class="section-header"><div class="neon-bar"></div><h2 class="section-title">JUMLAH MEMBER</h2></div>
+    <div class="stats-box">
+        <div class="stat-row">
+            <div class="stat-txt"><span>Gen 1</span> <span>351 Member</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-txt"><span>Gen 2</span> <span>266 Member</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-txt"><span>Class Edit</span> <span>129 Member</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-txt"><span>Battle JJ</span> <span>89 Member</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:28%"></div></div>
+        </div>
+    </div>
+    <div class="section-header"><div class="neon-bar" style="background:var(--sec); box-shadow:0 0 10px var(--sec)"></div><h2 class="section-title">RULES PROTOCOL</h2></div>
+    <div class="rules-container">
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 ANTI DRAMA</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Jomok</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Virus / Scam</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Rasis</div>
+        <div class="rule-card" style="border-left-color:#ffcc00">📸 Foto/Video 1x</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Ngemis Admin</div>
+        <div class="rule-card" style="border-left-color:#00e5ff">🤝 Saling Toleransi</div>
+        <div class="rule-card" style="border-left-color:#ff0040">📢 NO SEND LINK GC LAIN</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Cabul Berlebihan</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Foto/Video Sus</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Culik Member</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Spam</div>
+        <div class="rule-card" style="border-left-color:#ffcc00">❗ Masalah Pribadi Jangan Dibawa</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 No Meta AI</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 Dikacangin? Tag Admin</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 Dilarang Masuk Cuma Tag SW</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 Grup Tutup Jam 9</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 Jangan Main Sirkel</div>
+        <div class="rule-card" style="border-left-color:#ff0040">🚫 NO GIFF</div>
+    </div>
+    
+    <div class="bottom-nav">
+        <div class="nav-btn" onclick="openM('mTahap')"><i class="fas fa-clipboard-check"></i><span>TAHAP</span></div>
+        <div class="nav-btn" onclick="togSide()"><i class="fas fa-bars"></i><span>SLIDE</span></div>
+        <div class="nav-btn" onclick="openM('mLink')"><i class="fas fa-link"></i><span>LINK</span></div>
+        <div class="nav-btn" onclick="openM('mAjukan')"><i class="fas fa-paper-plane" style="color:var(--cyan)"></i><span>AJUKAN</span></div>
+    </div>
+    <div id="sidebar" style="position:fixed;top:0;right:-300px;width:300px;height:100%;background:#000;border-left:2px solid var(--primary);padding:25px;z-index:1100;transition:0.4s;">
+        <h3 style="color:var(--primary);border-bottom:2px solid #222;padding-bottom:15px;margin-bottom:25px;">INFO GRUP MCA</h3>
+        <p style="color:#ccc;line-height:1.7;">Tempat berkumpulnya editor & creator anime!<br><br>• Belajar bareng 🎓<br>• Sharing konten 🎞️<br>• Update anime 🔥<br>• Mabar 🎮</p>
+        <button onclick="togSide()" style="width:100%;padding:12px;margin-top:20px;background:#222;color:#fff;border:none;border-radius:8px;">TUTUP</button>
+    </div>
+
+    <div id="mTahap" class="modal-overlay"><div class="modal-box"><h3 style="color:var(--primary);text-align:center;">📋 TAHAP MASUK</h3><ul style="color:#ddd;margin-top:15px;padding-left:15px;"><li>✅ Wajib Intro</li><li>✅ Baca Rules</li><li>✅ CN Marga (Opsional)</li></ul><button onclick="closeM('mTahap')" style="width:100%;padding:10px;margin-top:15px;background:var(--primary);border:none;">OK</button></div></div>
+    
+    <div id="mLink" class="modal-overlay">
+        <div class="modal-box">
+            <h3 style="color:var(--cyan);text-align:center;">🔗 PILIH LINK</h3>
+            <button style="display:block;width:100%;padding:10px;background:#333;color:#888;margin:10px 0;text-align:center;border:1px solid #555;cursor:not-allowed;" disabled>GEN 1 (DITUTUP)</button>
+            <a href="https://chat.whatsapp.com/Ez5sspoka98EGIOvTtLpTb" style="display:block;padding:10px;background:#075e54;color:#fff;text-align:center;">GEN 2 (JOIN)</a>
+            <button onclick="closeM('mLink')" style="width:100%;padding:10px;margin-top:15px;background:#333;color:#fff;border:none;">BATAL</button>
+        </div>
+    </div>
+    
+    <div id="mAjukan" class="modal-overlay"><div class="modal-box"><h3 style="color:var(--cyan);text-align:center;">📩 LAPORAN</h3><input id="nama" placeholder="Nama" style="width:100%;padding:10px;margin:10px 0;background:#222;border:none;color:#fff;"><textarea id="pesan" placeholder="Isi pesan..." style="width:100%;padding:10px;background:#222;border:none;color:#fff;"></textarea><button onclick="kirimWA()" style="width:100%;padding:10px;margin-top:15px;background:var(--cyan);border:none;font-weight:bold;">KIRIM</button><button onclick="closeM('mAjukan')" style="width:100%;padding:10px;margin-top:5px;background:transparent;color:#888;border:none;">BATAL</button></div></div>
+
+    <script>
+        function openM(id){document.getElementById(id).style.display='flex';}
+        function closeM(id){document.getElementById(id).style.display='none';}
+        function togSide(){const s=document.getElementById('sidebar');s.style.right=s.style.right==='0px'?'-300px':'0px';}
+        function kirimWA(){
+            const n=document.getElementById('nama').value;const p=document.getElementById('pesan').value;
+            if(!n||!p)return alert('Isi dulu!');
+            window.open(`https://wa.me/6281517521725?text=*LAPORAN MCA*%0A👤 ${n}%0A📝 ${p}`,'_blank');
+        }
+        document.querySelectorAll('.bar-fill').forEach(b=>{setTimeout(()=>b.style.width=b.style.width,300)});
+    </script>
+</body>
+</html>
